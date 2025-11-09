@@ -18,11 +18,13 @@ struct HomeView: View {
                     Text("Services")
                 }
 
-            ChatExampleView(title: "Simple example")
-                .tabItem {
-                    Image(systemName: "text.bubble")
-                    Text("AI Copilot")
-                }
+            NavigationView {
+                LGOChatView()
+            }
+            .tabItem {
+                Image(systemName: "text.bubble")
+                Text("AI Copilot")
+            }
 
             LGOProfileRootView()
                 .tabItem {
