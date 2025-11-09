@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct LeagoApp: App {
+    // test
     let persistenceController = PersistenceController.shared
     @StateObject var currentUser = LGOUser(name: "Simon", isSignedin: false)
 
