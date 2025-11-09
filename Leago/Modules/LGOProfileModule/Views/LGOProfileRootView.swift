@@ -1,0 +1,184 @@
+//
+//  LGOProfileRootView.swift
+//  Leago
+//
+//  Created by Shuai Zhang on 3/23/24.
+//
+
+import SwiftUI
+
+struct LGOProfileRootView: View {
+
+    @State var showSheet: Bool = false
+
+    init() {
+        UITableView.appearance().backgroundColor = .clear
+    }
+
+    var body: some View {
+        NavigationView {
+            List {
+                // My Profile
+                Section {
+                    LGOProfileViewNameCell()
+                    Button(action: {
+                        showSheet.toggle()
+                    }, label: {
+                        LGOInviteFriendCell()
+
+                    })
+                    .listRowBackground(
+                        RoundedRectangle(cornerSize: CGSize(width: 10, height: 10))
+                            .fill(Color.accentColor.opacity(0.2))
+                            .padding(.vertical, 5)
+                    )
+                } header: {
+                    Text("My Profile").font(.title3).bold()
+                }
+                .listRowInsets(EdgeInsets())
+                .textCase(nil)
+
+                // My Cases
+                Section {
+                    LGOProfileViewBaseCell(
+                        image: Image("folder_icon_small"),
+                        title: "Cases",
+                        detailView: LGOCasesListView()
+                    )
+                    LGOProfileViewBaseCell(
+                        image: Image("calculator_icon_small"),
+                        title: "Eligibility assessments",
+                        detailView: LGOEligibilityAssetsListView()
+                    )
+                } header: {
+                    Text("My cases").font(.title3).bold()
+                }
+                .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 20))
+                .textCase(nil)
+
+                // Others
+                Section {
+                    LGOProfileViewBaseCell(
+                        image: Image("settings_icon_small"),
+                        title: "Settings",
+                        detailView: LGOSettingsListView()
+                    )
+                    LGOProfileViewBaseCell(
+                        image: Image("question_icon_small"),
+                        title: "Help Center",
+                        detailView: LGOHelpCenterListView()
+                    )
+                    LGOProfileViewBaseCell(
+                        image: Image("shield_icon_small"),
+                        title: "Policy",
+                        detailView: LGOPolicyListView()
+                    )
+                } header: {
+                    Text("Others").font(.title3).bold()
+                }
+                .listRowInsets(.init(top: 0, leading: 0, bottom: 0, trailing: 20))
+                .textCase(nil)
+            }
+            .scrollContentBackground(.hidden)
+            .environment(\.defaultMinListRowHeight, 64)
+            .navigationTitle("About")
+            // .environment(\.defaultMinListHeaderHeight, 45)
+            // .listRowInsets(.init(top: 50, leading: 40, bottom: 0, trailing: 40))
+        }
+        .sheet(isPresented: $showSheet, content: {
+            OnlineBottomSheet()
+        })
+    }
+}
+
+struct SecondScreen: View {
+
+    @Environment(\.presentationMode) var presentationMode
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Color.red
+                .edgesIgnoringSafeArea(.all)
+
+            Button(action: {
+                presentationMode.wrappedValue.dismiss()
+            }, label: {
+                Image(systemName: "xmark")
+                    .foregroundColor(.white)
+                    .font(.largeTitle)
+                    .padding(20)
+            })
+        }
+    }
+}
+
+// Define the view for the name cell
+struct LGOProfileViewNameCell: View {
+    // User: LGOUSer
+    var body: some View {
+        HStack {
+            Image(systemName: "person.crop.circle")
+                .resizable()
+                .frame(width: 62, height: 62)
+                .padding(.trailing, 8)
+
+            VStack(alignment: .leading) {
+                Text("Lucy Lu") // user.fullname
+                    .font(.title2).bold()
+                Text("Lucylu@gmail.com") // user.email
+                    .font(.headline)
+            }
+            .foregroundColor(.gray)
+        }
+        .padding()
+        .listRowSeparator(.hidden)
+        .listRowBackground(
+            RoundedRectangle(cornerSize: CGSize(width: 10, height: 10))
+                .fill(Color.defaultCellAccent)
+                .padding(.vertical, 5)
+        )
+
+    }
+}
+
+struct LGOInviteFriendCell: View {
+    var body: some View {
+        HStack {
+            Image("invite_friend_icon_small")
+                .padding(.trailing, 8)
+            Text("Invite a friend")
+            Spacer()
+            Text("Get link")
+        }
+        .padding()
+    }
+}
+
+struct LGOProfileViewBaseCell<DetailView: View>: View {
+    var image: Image
+    var title: String
+    var detailView: DetailView
+
+    var body: some View {
+        NavigationLink(destination: detailView) {
+            HStack {
+                image.padding(.trailing, 8)
+                Text(title)
+            }
+            .padding()
+
+        }
+        .listRowBackground(
+            RoundedRectangle(cornerSize: CGSize(width: 10, height: 10))
+                .fill(Color.defaultCellAccent)
+                .padding(.vertical, 5)
+        )
+        .listRowSeparator(.hidden)
+    }
+}
+
+struct LGOProfileRootView_Previews: PreviewProvider {
+    static var previews: some View {
+        LGOProfileRootView()
+    }
+}
