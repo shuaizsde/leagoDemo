@@ -158,9 +158,9 @@ class ConversationsViewModel: ObservableObject {
     private func performSearch(query: String) {
         searchTask?.cancel()
         
-        guard !query.isEmpty else {
-            searchResults = []
-            isSearching = false
+        // 如果搜索框为空，加载所有用户
+        if query.isEmpty {
+            loadAllUsers()
             return
         }
         
@@ -172,11 +172,37 @@ class ConversationsViewModel: ObservableObject {
                 
                 if !Task.isCancelled {
                     searchResults = results
+                    print("🔍 Search returned \(results.count) results for '\(query)'")
                 }
             } catch {
                 if !Task.isCancelled {
                     errorMessage = error.localizedDescription
                     print("❌ Search error: \(error.localizedDescription)")
+                }
+            }
+            
+            isSearching = false
+        }
+    }
+    
+    /// 加载所有用户（用于显示用户列表）
+    func loadAllUsers() {
+        searchTask?.cancel()
+        
+        isSearching = true
+        
+        searchTask = Task {
+            do {
+                let results = try await chatService.getAllUsers()
+                
+                if !Task.isCancelled {
+                    searchResults = results
+                    print("📋 Loaded \(results.count) users")
+                }
+            } catch {
+                if !Task.isCancelled {
+                    errorMessage = error.localizedDescription
+                    print("❌ Error loading users: \(error.localizedDescription)")
                 }
             }
             

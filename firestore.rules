@@ -1,0 +1,99 @@
+rules_version = '2';
+
+// Firestore Security Rules for Leago App
+// 更新日期: 2025-11-18
+// 
+// 使用方法:
+// 1. 复制这个文件的全部内容
+// 2. 打开 Firebase Console → Firestore Database → Rules
+// 3. 粘贴并点击 "Publish"
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==================== 用户数据规则 ====================
+    // users 集合：存储用户基本信息
+    match /users/{userId} {
+      // 读取权限：所有已认证用户可以读取（用于搜索和显示联系人）
+      allow read: if request.auth != null;
+      
+      // 写入权限：只能更新自己的信息
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId;
+      
+      // 数据验证（可选）
+      // allow write: if request.auth != null 
+      //   && request.auth.uid == userId
+      //   && request.resource.data.keys().hasAll(['email', 'display_name', 'created_at']);
+    }
+    
+    // ==================== 对话规则 ====================
+    // conversations 集合：存储用户间的对话
+    match /conversations/{conversationId} {
+      // 只有对话参与者可以读写
+      allow read: if request.auth != null 
+        && request.auth.uid in resource.data.participant_ids;
+      
+      // 创建对话：当前用户必须是参与者之一
+      allow create: if request.auth != null 
+        && request.auth.uid in request.resource.data.participant_ids;
+      
+      // 更新对话：只有参与者可以更新
+      allow update: if request.auth != null 
+        && request.auth.uid in resource.data.participant_ids;
+      
+      // 删除对话：只有参与者可以删除
+      allow delete: if request.auth != null 
+        && request.auth.uid in resource.data.participant_ids;
+    }
+    
+    // ==================== 消息规则 ====================
+    // messages 集合：存储聊天消息
+    match /messages/{messageId} {
+      // 读取权限：所有已认证用户（应用层会过滤）
+      // 更严格的规则需要 join 查询，Firestore 不直接支持
+      allow read: if request.auth != null;
+      
+      // 创建消息：只能以自己的身份发送
+      allow create: if request.auth != null 
+        && request.auth.uid == request.resource.data.sender_id
+        && request.resource.data.keys().hasAll(['conversation_id', 'sender_id', 'text', 'timestamp']);
+      
+      // 更新消息：只能更新自己发送的消息（标记已读等）
+      allow update: if request.auth != null 
+        && request.auth.uid == resource.data.sender_id;
+      
+      // 删除消息：只能删除自己发送的消息
+      allow delete: if request.auth != null 
+        && request.auth.uid == resource.data.sender_id;
+    }
+    
+    // ==================== 其他集合规则 ====================
+    
+    // 如果有其他集合（例如 cases、assessments 等），在这里添加规则
+    // 示例：
+    // match /cases/{caseId} {
+    //   allow read: if request.auth != null;
+    //   allow write: if request.auth != null && request.auth.uid == resource.data.created_by;
+    // }
+  }
+}
+
+// ==================== 开发测试规则（临时使用） ====================
+// ⚠️ 警告：以下规则仅用于开发测试，不要在生产环境使用！
+// ⚠️ 使用测试规则时，任何人都可以读写你的数据库！
+// 
+// 如果你需要快速测试，可以临时替换为：
+//
+// rules_version = '2';
+// service cloud.firestore {
+//   match /databases/{database}/documents {
+//     match /{document=**} {
+//       allow read, write: if true;
+//     }
+//   }
+// }
+//
+// 测试完成后，记得换回上面的安全规则！
+

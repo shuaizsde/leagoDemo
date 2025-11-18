@@ -132,11 +132,12 @@ class AuthenticationService: ObservableObject {
             
             print("✅ Firebase sign in successful: \(result.user.uid)")
             
-            // Save user data
+            // Save user data with photo URL
             try await saveUserToFirestore(
                 uid: result.user.uid,
                 email: result.user.email ?? "",
-                name: result.user.displayName ?? "Google User"
+                name: result.user.displayName ?? "Google User",
+                photoURL: result.user.photoURL?.absoluteString
             )
             
             errorMessage = nil
@@ -180,14 +181,15 @@ class AuthenticationService: ObservableObject {
         do {
             let result = try await auth.signIn(with: credential)
             
-            // Get user info - use display name from Firebase result
+            // Get user info - use display name from Firebase result or Apple credential
             let displayName = result.user.displayName ?? ""
             
-            // Save user data
+            // Save user data with photo URL
             try await saveUserToFirestore(
                 uid: result.user.uid,
                 email: result.user.email ?? appleIDCredential.email ?? "",
-                name: displayName.isEmpty ? "Apple User" : displayName
+                name: displayName.isEmpty ? "Apple User" : displayName,
+                photoURL: result.user.photoURL?.absoluteString
             )
             
             // Clear nonce after use
@@ -288,19 +290,25 @@ class AuthenticationService: ObservableObject {
     
     // MARK: - Firestore Helper
     
-    private func saveUserToFirestore(uid: String, email: String, name: String) async throws {
+    private func saveUserToFirestore(uid: String, email: String, name: String, photoURL: String? = nil) async throws {
         do {
             print("💾 Saving user to Firestore: \(uid)")
-            let userData: [String: Any] = [
+            var userData: [String: Any] = [
                 "uid": uid,
                 "email": email,
-                "displayName": name,
-                "createdAt": Timestamp(date: Date()),
-                "lastLoginAt": Timestamp(date: Date())
+                "display_name": name,  // ⚠️ 使用 display_name（snake_case）与搜索一致
+                "created_at": Timestamp(date: Date()),
+                "updated_at": Timestamp(date: Date()),
+                "last_login_at": Timestamp(date: Date())
             ]
+            
+            if let photoURL = photoURL {
+                userData["photo_url"] = photoURL
+            }
             
             try await db.collection("users").document(uid).setData(userData, merge: true)
             print("✅ User saved to Firestore successfully")
+            print("📝 User data: \(userData)")
         } catch {
             print("⚠️ Failed to save to Firestore: \(error.localizedDescription)")
             // Don't throw - authentication succeeded even if Firestore save failed

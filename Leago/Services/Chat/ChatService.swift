@@ -302,46 +302,101 @@ class ChatService: ObservableObject {
     /// 搜索用户（用于创建新对话）
     func searchUsers(query: String) async throws -> [UserProfile] {
         guard !query.isEmpty else { return [] }
+        guard let currentUserId = currentUserId else { return [] }
         
-        let snapshot = try await db.collection("users")
+        print("🔍 Searching for users with query: '\(query)'")
+        
+        // 方法1: 通过 display_name 前缀搜索
+        let nameSnapshot = try await db.collection("users")
             .whereField("display_name", isGreaterThanOrEqualTo: query)
             .whereField("display_name", isLessThan: query + "\u{f8ff}")
             .limit(to: 20)
             .getDocuments()
         
-        return snapshot.documents.compactMap { document -> UserProfile? in
-            guard let data = document.data() as? [String: Any] else { return nil }
-            
-            let id = document.documentID
-            let email = data["email"] as? String ?? ""
-            let displayName = data["display_name"] as? String ?? ""
-            let phoneNumber = data["phone_number"] as? String
-            let photoURL = data["photo_url"] as? String
-            
-            let createdAt: Date
-            if let timestamp = data["created_at"] as? Timestamp {
-                createdAt = timestamp.dateValue()
-            } else {
-                createdAt = Date()
+        // 方法2: 通过 email 前缀搜索
+        let emailSnapshot = try await db.collection("users")
+            .whereField("email", isGreaterThanOrEqualTo: query.lowercased())
+            .whereField("email", isLessThan: query.lowercased() + "\u{f8ff}")
+            .limit(to: 20)
+            .getDocuments()
+        
+        // 合并结果并去重
+        var userDict: [String: UserProfile] = [:]
+        
+        let allDocuments = nameSnapshot.documents + emailSnapshot.documents
+        
+        for document in allDocuments {
+            // 排除当前用户
+            if document.documentID == currentUserId {
+                continue
             }
             
-            let updatedAt: Date
-            if let timestamp = data["updated_at"] as? Timestamp {
-                updatedAt = timestamp.dateValue()
-            } else {
-                updatedAt = Date()
+            if let user = parseUserProfile(from: document) {
+                userDict[user.id] = user
             }
-            
-            return UserProfile(
-                id: id,
-                email: email,
-                displayName: displayName,
-                phoneNumber: phoneNumber,
-                photoURL: photoURL,
-                createdAt: createdAt,
-                updatedAt: updatedAt
-            )
         }
+        
+        let results = Array(userDict.values)
+        print("✅ Found \(results.count) users")
+        
+        return results
+    }
+    
+    /// 获取所有用户（用于开发测试）
+    func getAllUsers() async throws -> [UserProfile] {
+        guard let currentUserId = currentUserId else { return [] }
+        
+        print("📋 Fetching all users...")
+        
+        let snapshot = try await db.collection("users")
+            .limit(to: 50)
+            .getDocuments()
+        
+        let users = snapshot.documents.compactMap { document -> UserProfile? in
+            // 排除当前用户
+            if document.documentID == currentUserId {
+                return nil
+            }
+            return parseUserProfile(from: document)
+        }
+        
+        print("✅ Fetched \(users.count) users")
+        return users
+    }
+    
+    /// 从 Firestore 文档解析用户信息
+    private func parseUserProfile(from document: DocumentSnapshot) -> UserProfile? {
+        guard let data = document.data() as? [String: Any] else { return nil }
+        
+        let id = document.documentID
+        let email = data["email"] as? String ?? ""
+        let displayName = data["display_name"] as? String ?? ""
+        let phoneNumber = data["phone_number"] as? String
+        let photoURL = data["photo_url"] as? String
+        
+        let createdAt: Date
+        if let timestamp = data["created_at"] as? Timestamp {
+            createdAt = timestamp.dateValue()
+        } else {
+            createdAt = Date()
+        }
+        
+        let updatedAt: Date
+        if let timestamp = data["updated_at"] as? Timestamp {
+            updatedAt = timestamp.dateValue()
+        } else {
+            updatedAt = Date()
+        }
+        
+        return UserProfile(
+            id: id,
+            email: email,
+            displayName: displayName,
+            phoneNumber: phoneNumber,
+            photoURL: photoURL,
+            createdAt: createdAt,
+            updatedAt: updatedAt
+        )
     }
     
     // MARK: - Cleanup
