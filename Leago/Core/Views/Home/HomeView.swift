@@ -19,13 +19,11 @@ struct HomeView: View {
                     Text("Services")
                 }
 
-            NavigationView {
-                LGOChatView()
-            }
-            .tabItem {
-                Image(systemName: "text.bubble")
-                Text("AI Copilot")
-            }
+            ConversationsListView()
+                .tabItem {
+                    Image(systemName: "message")
+                    Text("Messages")
+                }
 
             LGOProfileRootView()
                 .environmentObject(authService)
