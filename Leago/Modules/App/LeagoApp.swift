@@ -19,6 +19,15 @@ struct LeagoApp: App {
     init() {
         // Configure Firebase
         FirebaseApp.configure()
+        
+        // Verify Firebase is configured
+        if let app = FirebaseApp.app() {
+            print("✅ Firebase initialized successfully")
+            print("📱 App name: \(app.name)")
+            print("🔑 Project ID: \(app.options.projectID ?? "Unknown")")
+        } else {
+            print("❌ Firebase initialization failed!")
+        }
     }
 
     var body: some Scene {

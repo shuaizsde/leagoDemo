@@ -39,7 +39,9 @@ class AuthenticationService: ObservableObject {
     
     func signUp(email: String, password: String, name: String) async throws {
         do {
+            print("🔐 Attempting to create user with email: \(email)")
             let result = try await auth.createUser(withEmail: email, password: password)
+            print("✅ User created successfully: \(result.user.uid)")
             
             // Update display name
             let changeRequest = result.user.createProfileChangeRequest()
@@ -50,7 +52,10 @@ class AuthenticationService: ObservableObject {
             try await saveUserToFirestore(uid: result.user.uid, email: email, name: name)
             
             errorMessage = nil
-        } catch {
+        } catch let error as NSError {
+            print("❌ Sign up error - Domain: \(error.domain), Code: \(error.code)")
+            print("❌ Error details: \(error.localizedDescription)")
+            print("❌ Full error: \(error)")
             errorMessage = error.localizedDescription
             throw error
         }
@@ -58,9 +63,13 @@ class AuthenticationService: ObservableObject {
     
     func signIn(email: String, password: String) async throws {
         do {
-            _ = try await auth.signIn(withEmail: email, password: password)
+            print("🔐 Attempting to sign in with email: \(email)")
+            let result = try await auth.signIn(withEmail: email, password: password)
+            print("✅ Sign in successful: \(result.user.uid)")
             errorMessage = nil
-        } catch {
+        } catch let error as NSError {
+            print("❌ Sign in error - Domain: \(error.domain), Code: \(error.code)")
+            print("❌ Error details: \(error.localizedDescription)")
             errorMessage = error.localizedDescription
             throw error
         }
@@ -69,30 +78,59 @@ class AuthenticationService: ObservableObject {
     // MARK: - Google Sign In
     
     func signInWithGoogle() async throws {
-        guard let clientID = FirebaseApp.app()?.options.clientID else {
+        print("🔍 Starting Google Sign In...")
+        
+        guard let firebaseApp = FirebaseApp.app() else {
+            print("❌ Firebase app is nil!")
+            errorMessage = "Firebase not configured"
             throw AuthError.noClientID
         }
+        
+        guard let clientID = firebaseApp.options.clientID else {
+            print("❌ Client ID not found in GoogleService-Info.plist")
+            print("⚠️ Please enable Google Sign In in Firebase Console and re-download GoogleService-Info.plist")
+            errorMessage = "Google Sign In not configured. Please enable it in Firebase Console."
+            throw AuthError.noClientID
+        }
+        
+        print("✅ Client ID found: \(String(clientID.prefix(20)))...")
         
         let config = GIDConfiguration(clientID: clientID)
         GIDSignIn.sharedInstance.configuration = config
         
-        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-              let window = windowScene.windows.first,
-              let rootViewController = window.rootViewController else {
+        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
+            print("❌ No window scene found")
+            throw AuthError.noRootViewController
+        }
+        
+        guard let window = windowScene.windows.first else {
+            print("❌ No window found")
+            throw AuthError.noRootViewController
+        }
+        
+        guard let rootViewController = window.rootViewController else {
+            print("❌ No root view controller found")
             throw AuthError.noRootViewController
         }
         
         do {
+            print("🔄 Presenting Google Sign In UI...")
             let userAuthentication = try await GIDSignIn.sharedInstance.signIn(withPresenting: rootViewController)
             
             guard let idToken = userAuthentication.user.idToken?.tokenString else {
+                print("❌ No ID token received from Google")
                 throw AuthError.noIDToken
             }
+            
+            print("✅ Google authentication successful")
             
             let accessToken = userAuthentication.user.accessToken.tokenString
             let credential = GoogleAuthProvider.credential(withIDToken: idToken, accessToken: accessToken)
             
+            print("🔄 Signing in to Firebase...")
             let result = try await auth.signIn(with: credential)
+            
+            print("✅ Firebase sign in successful: \(result.user.uid)")
             
             // Save user data
             try await saveUserToFirestore(
@@ -102,7 +140,9 @@ class AuthenticationService: ObservableObject {
             )
             
             errorMessage = nil
-        } catch {
+        } catch let error as NSError {
+            print("❌ Google Sign In error - Domain: \(error.domain), Code: \(error.code)")
+            print("❌ Error: \(error.localizedDescription)")
             errorMessage = error.localizedDescription
             throw error
         }
@@ -249,15 +289,22 @@ class AuthenticationService: ObservableObject {
     // MARK: - Firestore Helper
     
     private func saveUserToFirestore(uid: String, email: String, name: String) async throws {
-        let userData: [String: Any] = [
-            "uid": uid,
-            "email": email,
-            "displayName": name,
-            "createdAt": Timestamp(date: Date()),
-            "lastLoginAt": Timestamp(date: Date())
-        ]
-        
-        try await db.collection("users").document(uid).setData(userData, merge: true)
+        do {
+            print("💾 Saving user to Firestore: \(uid)")
+            let userData: [String: Any] = [
+                "uid": uid,
+                "email": email,
+                "displayName": name,
+                "createdAt": Timestamp(date: Date()),
+                "lastLoginAt": Timestamp(date: Date())
+            ]
+            
+            try await db.collection("users").document(uid).setData(userData, merge: true)
+            print("✅ User saved to Firestore successfully")
+        } catch {
+            print("⚠️ Failed to save to Firestore: \(error.localizedDescription)")
+            // Don't throw - authentication succeeded even if Firestore save failed
+        }
     }
 }
 

@@ -21,7 +21,7 @@ struct LGOProfileRootView: View {
             List {
                 // My Profile
                 Section {
-                    LGOProfileViewNameCell()
+                    LGOProfileViewNameCell(authService: authService)
                     Button(action: {
                         showSheet.toggle()
                     }, label: {
@@ -147,18 +147,36 @@ struct SecondScreen: View {
 
 // Define the view for the name cell
 struct LGOProfileViewNameCell: View {
-    // User: LGOUSer
+    @ObservedObject var authService: AuthenticationService
+    
     var body: some View {
         HStack {
-            Image(systemName: "person.crop.circle")
-                .resizable()
+            // User profile image
+            if let photoURL = authService.currentUser?.photoURL {
+                AsyncImage(url: photoURL) { image in
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                } placeholder: {
+                    Image(systemName: "person.crop.circle.fill")
+                        .resizable()
+                        .foregroundColor(.gray)
+                }
                 .frame(width: 62, height: 62)
+                .clipShape(Circle())
                 .padding(.trailing, 8)
+            } else {
+                Image(systemName: "person.crop.circle.fill")
+                    .resizable()
+                    .frame(width: 62, height: 62)
+                    .foregroundColor(.gray)
+                    .padding(.trailing, 8)
+            }
 
             VStack(alignment: .leading) {
-                Text("Lucy Lu") // user.fullname
+                Text(authService.currentUser?.displayName ?? "User")
                     .font(.title2).bold()
-                Text("Lucylu@gmail.com") // user.email
+                Text(authService.currentUser?.email ?? "No email")
                     .font(.headline)
             }
             .foregroundColor(.gray)
@@ -170,7 +188,6 @@ struct LGOProfileViewNameCell: View {
                 .fill(Color.defaultCellAccent)
                 .padding(.vertical, 5)
         )
-
     }
 }
 

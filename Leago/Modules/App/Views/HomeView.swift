@@ -9,10 +9,12 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject var currentUser: LGOUser
+    @EnvironmentObject var authService: AuthenticationService
 
     var body: some View {
         TabView {
             LGOServicesRootView()
+                .environmentObject(authService)
                 .tabItem {
                     Image(systemName: "house")
                     Text("Services")
@@ -27,6 +29,7 @@ struct HomeView: View {
             }
 
             LGOProfileRootView()
+                .environmentObject(authService)
                 .tabItem {
                     Image(systemName: "person.crop.circle")
                     Text("About")

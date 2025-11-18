@@ -7,10 +7,22 @@
 
 import SwiftUI
 struct LGOServicesRootView: View {
+    @EnvironmentObject var authService: AuthenticationService
+    
+    var userName: String {
+        if let displayName = authService.currentUser?.displayName, !displayName.isEmpty {
+            return displayName
+        } else if let email = authService.currentUser?.email {
+            return email.components(separatedBy: "@").first ?? "User"
+        } else {
+            return "User"
+        }
+    }
+    
     var body: some View {
         NavigationView {
             ServiceHomeView()
-                .navigationTitle("Hello, Lucy")
+                .navigationTitle("Hello, \(userName)")
         }
     }
 }
