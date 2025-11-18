@@ -97,6 +97,12 @@
 		CAAF13512ECC4EB80008C29B /* LGOPolicyListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAF12EC2ECC4EB80008C29B /* LGOPolicyListView.swift */; };
 		CAAF13522ECC4EB80008C29B /* MessageBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAF12E42ECC4EB80008C29B /* MessageBubble.swift */; };
 		CAAF13532ECC4EB80008C29B /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CAAF12F72ECC4EB80008C29B /* Preview Assets.xcassets */; };
+		CAAF13572ECC514E0008C29B /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = CAAF13552ECC514E0008C29B /* README.md */; };
+		CAAF13582ECC514E0008C29B /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAF13542ECC514E0008C29B /* HTTPClient.swift */; };
+		CAAF13592ECC514E0008C29B /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAF13542ECC514E0008C29B /* HTTPClient.swift */; };
+		CAAF135A2ECC514E0008C29B /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = CAAF13552ECC514E0008C29B /* README.md */; };
+		CAAF135B2ECC514E0008C29B /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = CAAF13552ECC514E0008C29B /* README.md */; };
+		CAAF135C2ECC514E0008C29B /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAF13542ECC514E0008C29B /* HTTPClient.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -149,6 +155,8 @@
 		CAAF12FC2ECC4EB80008C29B /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		CAAF12FF2ECC4EB80008C29B /* LGOUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOUtils.swift; sourceTree = "<group>"; };
 		CAAF13022ECC4EB80008C29B /* Main.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Main.xcdatamodel; sourceTree = "<group>"; };
+		CAAF13542ECC514E0008C29B /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		CAAF13552ECC514E0008C29B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -406,9 +414,19 @@
 		CAAF13012ECC4EB80008C29B /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				CAAF13562ECC514E0008C29B /* Network */,
 				CAAF13002ECC4EB80008C29B /* Extensions */,
 			);
 			path = Utilities;
+			sourceTree = "<group>";
+		};
+		CAAF13562ECC514E0008C29B /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				CAAF13542ECC514E0008C29B /* HTTPClient.swift */,
+				CAAF13552ECC514E0008C29B /* README.md */,
+			);
+			path = Network;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -529,6 +547,7 @@
 			files = (
 				CAAF11372ECC3D6D0008C29B /* GoogleService-Info.plist in Resources */,
 				CAAF13532ECC4EB80008C29B /* Preview Assets.xcassets in Resources */,
+				CAAF13572ECC514E0008C29B /* README.md in Resources */,
 				CAA86B7B2BAA6CF600E5641F /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -537,6 +556,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CAAF135B2ECC514E0008C29B /* README.md in Resources */,
 				CAAF13032ECC4EB80008C29B /* Preview Assets.xcassets in Resources */,
 				CAAF11392ECC3D6D0008C29B /* GoogleService-Info.plist in Resources */,
 			);
@@ -546,6 +566,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CAAF135A2ECC514E0008C29B /* README.md in Resources */,
 				CAAF13382ECC4EB80008C29B /* Preview Assets.xcassets in Resources */,
 				CAAF11382ECC3D6D0008C29B /* GoogleService-Info.plist in Resources */,
 			);
@@ -585,6 +606,7 @@
 				CAAF133B2ECC4EB80008C29B /* LGOSettingsListView.swift in Sources */,
 				CAAF133C2ECC4EB80008C29B /* DataModel.swift in Sources */,
 				CAAF133D2ECC4EB80008C29B /* XDismissButton.swift in Sources */,
+				CAAF13582ECC514E0008C29B /* HTTPClient.swift in Sources */,
 				CAAF133E2ECC4EB80008C29B /* SignInSignUpView.swift in Sources */,
 				CAAF133F2ECC4EB80008C29B /* LGOBottomSheetView.swift in Sources */,
 				CAAF13402ECC4EB80008C29B /* LGOUtils.swift in Sources */,
@@ -618,6 +640,7 @@
 				CAAF13062ECC4EB80008C29B /* LGOSettingsListView.swift in Sources */,
 				CAAF13072ECC4EB80008C29B /* DataModel.swift in Sources */,
 				CAAF13082ECC4EB80008C29B /* XDismissButton.swift in Sources */,
+				CAAF135C2ECC514E0008C29B /* HTTPClient.swift in Sources */,
 				CAAF13092ECC4EB80008C29B /* SignInSignUpView.swift in Sources */,
 				CAAF130A2ECC4EB80008C29B /* LGOBottomSheetView.swift in Sources */,
 				CAAF130B2ECC4EB80008C29B /* LGOUtils.swift in Sources */,
@@ -651,6 +674,7 @@
 				CAAF13202ECC4EB80008C29B /* LGOSettingsListView.swift in Sources */,
 				CAAF13212ECC4EB80008C29B /* DataModel.swift in Sources */,
 				CAAF13222ECC4EB80008C29B /* XDismissButton.swift in Sources */,
+				CAAF13592ECC514E0008C29B /* HTTPClient.swift in Sources */,
 				CAAF13232ECC4EB80008C29B /* SignInSignUpView.swift in Sources */,
 				CAAF13242ECC4EB80008C29B /* LGOBottomSheetView.swift in Sources */,
 				CAAF13252ECC4EB80008C29B /* LGOUtils.swift in Sources */,
