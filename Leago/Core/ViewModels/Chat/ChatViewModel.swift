@@ -92,7 +92,9 @@ class ChatViewModel: ObservableObject {
     }
     
     deinit {
-        stopListening()
+        // stopListening需要在MainActor上调用，但deinit不能是异步的
+        // 视图disappear时已经调用stopListening()，所以这里不需要再调用
+        // 如果需要，可以用 Task { @MainActor in self.stopListening() }
     }
 }
 
@@ -217,7 +219,8 @@ class ConversationsViewModel: ObservableObject {
     }
     
     deinit {
-        stopListening()
+        // stopListening需要在MainActor上调用，但deinit不能是异步的
+        // 视图disappear时已经调用stopListening()，所以这里不需要再调用
         searchTask?.cancel()
     }
 }
