@@ -191,7 +191,7 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		CA4DC90D2EC13A64001197F5 /* LGOChatModule 2 */ = {
+		CA4DC90D2EC13A64001197F5 /* LGOChatModule */ = {
 			isa = PBXGroup;
 			children = (
 				CA4DC9062EC13A64001197F5 /* Models */,
@@ -199,7 +199,7 @@
 				CA4DC90B2EC13A64001197F5 /* Views */,
 				CA4DC90C2EC13A64001197F5 /* README.md */,
 			);
-			path = "LGOChatModule 2";
+			path = LGOChatModule;
 			sourceTree = "<group>";
 		};
 		CA8D15582BCB8D5900A26F87 /* Modules */ = {
@@ -210,7 +210,7 @@
 				CA8D155D2BCB8DDA00A26F87 /* LGOLoginModule */,
 				CA8D155C2BCB8DC200A26F87 /* LGOProfileModule */,
 				CA8D15602BCB8F5F00A26F87 /* LGOUtils */,
-				CA4DC90D2EC13A64001197F5 /* LGOChatModule 2 */,
+				CA4DC90D2EC13A64001197F5 /* LGOChatModule */,
 			);
 			path = Modules;
 			sourceTree = "<group>";

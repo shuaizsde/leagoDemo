@@ -17,9 +17,11 @@ struct LeagoApp: App {
         WindowGroup {
             if currentUser.isSignedin {
                 HomeView()
+                    .environmentObject(currentUser)
                     .environment(\.managedObjectContext, persistenceController.container.viewContext)
             } else {
                 LGOSignInSignUpView()
+                    .environmentObject(currentUser)
             }
         }
     }
