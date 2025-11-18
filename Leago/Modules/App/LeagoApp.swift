@@ -11,9 +11,7 @@ import GoogleSignIn
 
 @main
 struct LeagoApp: App {
-    // test
     let persistenceController = PersistenceController.shared
-    @StateObject var currentUser = LGOUser(name: "Simon", isSignedin: false)
     @StateObject var authService = AuthenticationService()
     
     init() {
@@ -34,12 +32,10 @@ struct LeagoApp: App {
         WindowGroup {
             if authService.isAuthenticated {
                 HomeView()
-                    .environmentObject(currentUser)
                     .environmentObject(authService)
                     .environment(\.managedObjectContext, persistenceController.container.viewContext)
             } else {
                 LGOSignInSignUpView()
-                    .environmentObject(currentUser)
                     .environmentObject(authService)
             }
         }

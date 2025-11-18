@@ -25,10 +25,6 @@
 		CAA86B772BAA6CF400E5641F /* LeagoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86B762BAA6CF400E5641F /* LeagoApp.swift */; };
 		CAA86B792BAA6CF400E5641F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86B782BAA6CF400E5641F /* HomeView.swift */; };
 		CAA86B7B2BAA6CF600E5641F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CAA86B7A2BAA6CF600E5641F /* Assets.xcassets */; };
-		CAA86B7E2BAA6CF600E5641F /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CAA86B7D2BAA6CF600E5641F /* Preview Assets.xcassets */; };
-		CAA86B882BAA6CF600E5641F /* LeagoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86B872BAA6CF600E5641F /* LeagoTests.swift */; };
-		CAA86B922BAA6CF600E5641F /* LeagoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86B912BAA6CF600E5641F /* LeagoUITests.swift */; };
-		CAA86B942BAA6CF600E5641F /* LeagoUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86B932BAA6CF600E5641F /* LeagoUITestsLaunchTests.swift */; };
 		CAA86BA62BAF652F00E5641F /* LGOServicesRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BA52BAF652F00E5641F /* LGOServicesRootView.swift */; };
 		CAA86BA82BAF656C00E5641F /* LGOProfileRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BA72BAF656C00E5641F /* LGOProfileRootView.swift */; };
 		CAA86BAC2BAFB44500E5641F /* LGOCasesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BAB2BAFB44500E5641F /* LGOCasesListView.swift */; };
@@ -37,17 +33,12 @@
 		CAA86BB22BAFB4C000E5641F /* LGOHelpCenterListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BB12BAFB4C000E5641F /* LGOHelpCenterListView.swift */; };
 		CAA86BB52BAFB4D900E5641F /* LGOPolicyListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BB42BAFB4D900E5641F /* LGOPolicyListView.swift */; };
 		CAA86BB72BAFB82900E5641F /* LGOBottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BB62BAFB82900E5641F /* LGOBottomSheetView.swift */; };
-		CAA86BBA2BB01A1700E5641F /* LGOUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BB92BB01A1700E5641F /* LGOUser.swift */; };
 		CAA86BBD2BB01BE100E5641F /* SignInSignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BBC2BB01BE100E5641F /* SignInSignUpView.swift */; };
 		CAA86BC12BB01CAB00E5641F /* LGOButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BBF2BB01CAB00E5641F /* LGOButton.swift */; };
 		CAA86BC22BB01CAB00E5641F /* XDismissButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BC02BB01CAB00E5641F /* XDismissButton.swift */; };
 		CAA86BC52BB0273700E5641F /* LGOUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BC42BB0273700E5641F /* LGOUtils.swift */; };
 		CAA86BC72BB02B3800E5641F /* LGOCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86BC62BB02B3800E5641F /* LGOCardView.swift */; };
-		CAA86C0D2BB2E4F800E5641F /* Question.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86C032BB2E4F700E5641F /* Question.swift */; };
-		CAA86C0E2BB2E4F800E5641F /* QuestionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86C042BB2E4F700E5641F /* QuestionSet.swift */; };
-		CAA86C0F2BB2E4F800E5641F /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86C052BB2E4F700E5641F /* GameModel.swift */; };
 		CAA86C192BB2E50100E5641F /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86C172BB2E50100E5641F /* Persistence.swift */; };
-		CAA86C1A2BB2E50100E5641F /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA86C182BB2E50100E5641F /* Remote.swift */; };
 		CAA86C1D2BB2E72300E5641F /* Assessment.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = CAA86C1B2BB2E72300E5641F /* Assessment.xcdatamodeld */; };
 		CAAF11312ECC3AD90008C29B /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = CA4DC91E2ECC36EA001197F5 /* FirebaseAuth */; };
 		CAAF11322ECC3AD90008C29B /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = CA4DC91F2ECC36EA001197F5 /* FirebaseFirestore */; };
@@ -91,12 +82,8 @@
 		CAA86B762BAA6CF400E5641F /* LeagoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagoApp.swift; sourceTree = "<group>"; };
 		CAA86B782BAA6CF400E5641F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		CAA86B7A2BAA6CF600E5641F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		CAA86B7D2BAA6CF600E5641F /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		CAA86B832BAA6CF600E5641F /* LeagoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LeagoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		CAA86B872BAA6CF600E5641F /* LeagoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagoTests.swift; sourceTree = "<group>"; };
 		CAA86B8D2BAA6CF600E5641F /* LeagoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LeagoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		CAA86B912BAA6CF600E5641F /* LeagoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagoUITests.swift; sourceTree = "<group>"; };
-		CAA86B932BAA6CF600E5641F /* LeagoUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeagoUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		CAA86BA52BAF652F00E5641F /* LGOServicesRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOServicesRootView.swift; sourceTree = "<group>"; };
 		CAA86BA72BAF656C00E5641F /* LGOProfileRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOProfileRootView.swift; sourceTree = "<group>"; };
 		CAA86BAB2BAFB44500E5641F /* LGOCasesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOCasesListView.swift; sourceTree = "<group>"; };
@@ -105,17 +92,12 @@
 		CAA86BB12BAFB4C000E5641F /* LGOHelpCenterListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOHelpCenterListView.swift; sourceTree = "<group>"; };
 		CAA86BB42BAFB4D900E5641F /* LGOPolicyListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOPolicyListView.swift; sourceTree = "<group>"; };
 		CAA86BB62BAFB82900E5641F /* LGOBottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOBottomSheetView.swift; sourceTree = "<group>"; };
-		CAA86BB92BB01A1700E5641F /* LGOUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOUser.swift; sourceTree = "<group>"; };
 		CAA86BBC2BB01BE100E5641F /* SignInSignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInSignUpView.swift; sourceTree = "<group>"; };
 		CAA86BBF2BB01CAB00E5641F /* LGOButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LGOButton.swift; sourceTree = "<group>"; };
 		CAA86BC02BB01CAB00E5641F /* XDismissButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XDismissButton.swift; sourceTree = "<group>"; };
 		CAA86BC42BB0273700E5641F /* LGOUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOUtils.swift; sourceTree = "<group>"; };
 		CAA86BC62BB02B3800E5641F /* LGOCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOCardView.swift; sourceTree = "<group>"; };
-		CAA86C032BB2E4F700E5641F /* Question.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Question.swift; sourceTree = "<group>"; };
-		CAA86C042BB2E4F700E5641F /* QuestionSet.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = QuestionSet.swift; sourceTree = "<group>"; };
-		CAA86C052BB2E4F700E5641F /* GameModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
 		CAA86C172BB2E50100E5641F /* Persistence.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
-		CAA86C182BB2E50100E5641F /* Remote.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Remote.swift; sourceTree = "<group>"; };
 		CAA86C1C2BB2E72300E5641F /* Main.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Main.xcdatamodel; sourceTree = "<group>"; };
 		CAAF11362ECC3D6D0008C29B /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		CAD84D152BD5901900F872C6 /* LGOQuestionSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LGOQuestionSectionView.swift; sourceTree = "<group>"; };
@@ -170,18 +152,8 @@
 			children = (
 				CAA86C1B2BB2E72300E5641F /* Assessment.xcdatamodeld */,
 				CAA86C172BB2E50100E5641F /* Persistence.swift */,
-				CAA86C182BB2E50100E5641F /* Remote.swift */,
-				CAA86C022BB2E4F700E5641F /* Data */,
 			);
 			path = Utils;
-			sourceTree = "<group>";
-		};
-		CA33F2932BCB92E70015ECAB /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				CAA86BB92BB01A1700E5641F /* LGOUser.swift */,
-			);
-			path = Models;
 			sourceTree = "<group>";
 		};
 		CA4DC9062EC13A64001197F5 /* Models */ = {
@@ -264,7 +236,6 @@
 		CA8D155D2BCB8DDA00A26F87 /* LGOLoginModule */ = {
 			isa = PBXGroup;
 			children = (
-				CA33F2932BCB92E70015ECAB /* Models */,
 				CA8D155F2BCB8F1100A26F87 /* Views */,
 				CAFF00272ECC4020001197F5 /* Services */,
 			);
@@ -314,8 +285,6 @@
 			isa = PBXGroup;
 			children = (
 				CAA86B752BAA6CF400E5641F /* Leago */,
-				CAA86B862BAA6CF600E5641F /* LeagoTests */,
-				CAA86B902BAA6CF600E5641F /* LeagoUITests */,
 				CAA86B742BAA6CF400E5641F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -337,34 +306,8 @@
 				CA8D15582BCB8D5900A26F87 /* Modules */,
 				CAA86BC32BB01CB400E5641F /* LGOViewElements */,
 				CAA86B7A2BAA6CF600E5641F /* Assets.xcassets */,
-				CAA86B7C2BAA6CF600E5641F /* Preview Content */,
 			);
 			path = Leago;
-			sourceTree = "<group>";
-		};
-		CAA86B7C2BAA6CF600E5641F /* Preview Content */ = {
-			isa = PBXGroup;
-			children = (
-				CAA86B7D2BAA6CF600E5641F /* Preview Assets.xcassets */,
-			);
-			path = "Preview Content";
-			sourceTree = "<group>";
-		};
-		CAA86B862BAA6CF600E5641F /* LeagoTests */ = {
-			isa = PBXGroup;
-			children = (
-				CAA86B872BAA6CF600E5641F /* LeagoTests.swift */,
-			);
-			path = LeagoTests;
-			sourceTree = "<group>";
-		};
-		CAA86B902BAA6CF600E5641F /* LeagoUITests */ = {
-			isa = PBXGroup;
-			children = (
-				CAA86B912BAA6CF600E5641F /* LeagoUITests.swift */,
-				CAA86B932BAA6CF600E5641F /* LeagoUITestsLaunchTests.swift */,
-			);
-			path = LeagoUITests;
 			sourceTree = "<group>";
 		};
 		CAA86BBE2BB01CAB00E5641F /* LGOButtons */ = {
@@ -382,16 +325,6 @@
 				CAA86BBE2BB01CAB00E5641F /* LGOButtons */,
 			);
 			path = LGOViewElements;
-			sourceTree = "<group>";
-		};
-		CAA86C022BB2E4F700E5641F /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				CAA86C032BB2E4F700E5641F /* Question.swift */,
-				CAA86C042BB2E4F700E5641F /* QuestionSet.swift */,
-				CAA86C052BB2E4F700E5641F /* GameModel.swift */,
-			);
-			path = Data;
 			sourceTree = "<group>";
 		};
 		CAD84D172BD5CDB600F872C6 /* Model */ = {
@@ -536,7 +469,6 @@
 			files = (
 				CA4DC9182EC13A64001197F5 /* README.md in Resources */,
 				CAAF11372ECC3D6D0008C29B /* GoogleService-Info.plist in Resources */,
-				CAA86B7E2BAA6CF600E5641F /* Preview Assets.xcassets in Resources */,
 				CAA86B7B2BAA6CF600E5641F /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -589,7 +521,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				CAA86BB72BAFB82900E5641F /* LGOBottomSheetView.swift in Sources */,
-				CAA86BBA2BB01A1700E5641F /* LGOUser.swift in Sources */,
 				CAA86B792BAA6CF400E5641F /* HomeView.swift in Sources */,
 				CAA86B772BAA6CF400E5641F /* LeagoApp.swift in Sources */,
 				CAA86BC72BB02B3800E5641F /* LGOCardView.swift in Sources */,
@@ -597,14 +528,11 @@
 				CAA86BAE2BAFB48C00E5641F /* LGOEligibilityAssetsListView.swift in Sources */,
 				CAA86BA82BAF656C00E5641F /* LGOProfileRootView.swift in Sources */,
 				CAA86BC52BB0273700E5641F /* LGOUtils.swift in Sources */,
-				CAA86C0D2BB2E4F800E5641F /* Question.swift in Sources */,
 				CAD84D1B2BD6037400F872C6 /* LGOQuestionViews.swift in Sources */,
-				CAA86C1A2BB2E50100E5641F /* Remote.swift in Sources */,
 				CAD84D192BD5CDC600F872C6 /* DataModel.swift in Sources */,
 				CAA86C192BB2E50100E5641F /* Persistence.swift in Sources */,
 				CAD84D162BD5901900F872C6 /* LGOQuestionSectionView.swift in Sources */,
 				CAA86C1D2BB2E72300E5641F /* Assessment.xcdatamodeld in Sources */,
-				CAA86C0E2BB2E4F800E5641F /* QuestionSet.swift in Sources */,
 				CAA86BAC2BAFB44500E5641F /* LGOCasesListView.swift in Sources */,
 				CAA86BA62BAF652F00E5641F /* LGOServicesRootView.swift in Sources */,
 				CAA86BB02BAFB4B300E5641F /* LGOSettingsListView.swift in Sources */,
@@ -612,7 +540,6 @@
 				CAA86BB52BAFB4D900E5641F /* LGOPolicyListView.swift in Sources */,
 				CAA86BC12BB01CAB00E5641F /* LGOButton.swift in Sources */,
 				CAA86BC22BB01CAB00E5641F /* XDismissButton.swift in Sources */,
-				CAA86C0F2BB2E4F800E5641F /* GameModel.swift in Sources */,
 				CA4DC9192EC13A64001197F5 /* ChatViewModel.swift in Sources */,
 				CA4DC91A2EC13A64001197F5 /* LGOChatView.swift in Sources */,
 				CA4DC91B2EC13A64001197F5 /* MessageBubble.swift in Sources */,
@@ -626,7 +553,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CAA86B882BAA6CF600E5641F /* LeagoTests.swift in Sources */,
 				CA4DC90F2EC13A64001197F5 /* ChatViewModel.swift in Sources */,
 				CA4DC9102EC13A64001197F5 /* LGOChatView.swift in Sources */,
 				CA4DC9112EC13A64001197F5 /* MessageBubble.swift in Sources */,
@@ -638,8 +564,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CAA86B922BAA6CF600E5641F /* LeagoUITests.swift in Sources */,
-				CAA86B942BAA6CF600E5641F /* LeagoUITestsLaunchTests.swift in Sources */,
 				CA4DC9132EC13A64001197F5 /* ChatViewModel.swift in Sources */,
 				CA4DC9142EC13A64001197F5 /* LGOChatView.swift in Sources */,
 				CA4DC9152EC13A64001197F5 /* MessageBubble.swift in Sources */,

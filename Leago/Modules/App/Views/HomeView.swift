@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct HomeView: View {
-    @EnvironmentObject var currentUser: LGOUser
     @EnvironmentObject var authService: AuthenticationService
 
     var body: some View {
