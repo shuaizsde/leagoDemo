@@ -8,8 +8,9 @@
 import SwiftUI
 
 struct LGOProfileRootView: View {
-
+    @EnvironmentObject var authService: AuthenticationService
     @State var showSheet: Bool = false
+    @State private var showingSignOutAlert = false
 
     init() {
         UITableView.appearance().backgroundColor = .clear
@@ -73,6 +74,26 @@ struct LGOProfileRootView: View {
                         title: "Policy",
                         detailView: LGOPolicyListView()
                     )
+                    
+                    // Sign Out Button
+                    Button(action: {
+                        showingSignOutAlert = true
+                    }) {
+                        HStack {
+                            Image(systemName: "arrow.right.square")
+                                .foregroundColor(.red)
+                                .padding(.trailing, 8)
+                            Text("Sign Out")
+                                .foregroundColor(.red)
+                        }
+                        .padding()
+                    }
+                    .listRowBackground(
+                        RoundedRectangle(cornerSize: CGSize(width: 10, height: 10))
+                            .fill(Color.defaultCellAccent)
+                            .padding(.vertical, 5)
+                    )
+                    .listRowSeparator(.hidden)
                 } header: {
                     Text("Others").font(.title3).bold()
                 }
@@ -88,6 +109,18 @@ struct LGOProfileRootView: View {
         .sheet(isPresented: $showSheet, content: {
             OnlineBottomSheet()
         })
+        .alert("Sign Out", isPresented: $showingSignOutAlert) {
+            Button("Cancel", role: .cancel) { }
+            Button("Sign Out", role: .destructive) {
+                do {
+                    try authService.signOut()
+                } catch {
+                    print("Error signing out: \(error.localizedDescription)")
+                }
+            }
+        } message: {
+            Text("Are you sure you want to sign out?")
+        }
     }
 }
 
